@@ -8,7 +8,7 @@ import org.openqa.selenium.support.PageFactory;
 public class OverviewPage extends BasePage {
 
     public OverviewPage(WebDriver driver) {
-        super();
+        super(driver);
         PageFactory.initElements(driver, this);
     }
 
@@ -23,6 +23,15 @@ public class OverviewPage extends BasePage {
         return totalPriceText.contains(String.format("%.2f", expectedTotal));
     }
 
+    public double getItemTotal() {
+
+        WebElement totalPriceElement = driver.findElement(totalPriceLabel);
+        String totalPriceText = totalPriceElement.getText();
+        String total = totalPriceText.replace("Item total:", "").trim();
+
+        return Double.parseDouble(total.replace("$", ""));
+    }
+    
     // Method to verify tax
     public boolean verifyTax(double expectedTax) {
         WebElement taxElement = driver.findElement(taxLabel);
