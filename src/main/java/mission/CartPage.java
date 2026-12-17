@@ -10,7 +10,7 @@ import org.openqa.selenium.support.PageFactory;
 public class CartPage extends BasePage {
 
 	public CartPage(WebDriver driver) {
-		super();
+		super(driver);
 		PageFactory.initElements(driver, this);
 	}
 
@@ -23,6 +23,19 @@ public class CartPage extends BasePage {
 			}
 		}
 		return true;
+	}
+	
+	public double getTotalItemsPrice() {
+
+	    double total = 0;
+
+	    List<WebElement> prices = driver.findElements(By.className("inventory_item_price"));
+
+	    for (WebElement price : prices) {
+	        total += Double.parseDouble(price.getText().replace("$", ""));
+	    }
+
+	    return total;
 	}
 
 	public void removeItemFromCart(String itemName) {
