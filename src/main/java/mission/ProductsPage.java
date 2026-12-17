@@ -19,6 +19,7 @@ public class ProductsPage extends BasePage {
         PageFactory.initElements(driver, this);
     }
 	
+	
 	 public int getCartItemCount() {
 	        // Locate the cart count element and return its value as an integer
 	        WebElement cartCountElement = driver.findElement(By.xpath("//div[@id='shopping_cart_link']/a/span"));
@@ -29,6 +30,7 @@ public class ProductsPage extends BasePage {
 	        // Locate the cart button and click it
 	        cartIcon.click();
 	        return new CartPage(driver); // Return the CartPage object
+   
 	 }
 
 	 public void addItemsToBasket(String itemName) {

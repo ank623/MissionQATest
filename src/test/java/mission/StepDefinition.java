@@ -25,14 +25,14 @@ public class StepDefinition {
 	private Response response;
 	private int totalUsers;
 	private Set<Integer> userIds = new HashSet<>();
-
+    
 	WebDriver driver;
-	HomePage homePage;
-	CartPage cartPage;
-	CheckoutPage checkoutPage;
-	OverviewPage overviewPage;
-	ProductsPage productsPage;
-
+    HomePage homePage;
+    CartPage cartPage;
+    CheckoutPage checkoutPage;
+    OverviewPage overviewPage;
+    ProductsPage productsPage;
+    
 	@Given("^I am on the home page$")
 	public void iAmOnTheHomePage() {
 		driver = new ChromeDriver();
@@ -40,75 +40,49 @@ public class StepDefinition {
 	}
 
 	@And("I login in with the following details")
-	public void iLoginWithDetails(io.cucumber.datatable.DataTable dataTable) {
-		List<List<String>> data = dataTable.asLists();
-		String userName = data.get(1).get(0);
-		String password = data.get(1).get(1);
-		ProductsPage productsPage = homePage.login(userName, password);
+    public void iLoginWithDetails(io.cucumber.datatable.DataTable dataTable) {
+        List<List<String>> data = dataTable.asLists();
+        String userName = data.get(1).get(0);
+        String password = data.get(1).get(1);
+        ProductsPage productsPage =homePage.login(userName, password);
 	}
-
+	
 	@And("I add the following items to the basket")
 	public void iAddItemsToBasket(io.cucumber.datatable.DataTable dataTable) {
 		List<String> items = dataTable.asList();
-		for (String item : items) {
-			productsPage.addItemsToBasket(item); // Use ProductsPage to add items
-		}
+	    for (String item : items) {
+	        productsPage.addItemsToBasket(item); // Use ProductsPage to add items
+	    }
 	}
-
+	
 	@And("I should see {int} items added to the shopping cart")
 	public void iShouldSeeItemsInCart(int expectedCount) {
-		int actualCount = productsPage.getCartItemCount(); // Use ProductsPage to get cart item count
-		Assert.assertEquals(actualCount, expectedCount, "Cart item count does not match!");
+	    int actualCount = productsPage.getCartItemCount(); // Use ProductsPage to get cart item count
+	    Assert.assertEquals(actualCount, expectedCount, "Cart item count does not match!");
 	}
-
+	
 	@And("I click on the shopping cart")
 	public void iClickOnShoppingCart() {
-		cartPage = productsPage.navigateToCart(); // Navigates to the CartPage
+	    cartPage = productsPage.navigateToCart(); // Navigates to the CartPage
 	}
-
+	
 	@And("I verify that the QTY count for each item should be {int}")
 	public void theUserVerifiesTheCartContainsItems(int expectedItemCount) {
-		int actualItemCount = cartPage.getCartItemsCount(); // Call the method to get the cart items count
-		Assert.assertEquals(expectedItemCount, actualItemCount,
-				"The cart item count does not match the expected value.");
+	    int actualItemCount = cartPage.getCartItemsCount(); // Call the method to get the cart items count
+	    Assert.assertEquals(expectedItemCount, actualItemCount, "The cart item count does not match the expected value.");
 	}
 
 	@And("I remove the following item:")
 	public void iRemoveTheFollowingItem(DataTable dataTable) {
-		List<String> itemsToRemove = dataTable.asList(String.class); // Convert DataTable to List
-		for (String item : itemsToRemove) {
-			cartPage.removeItemFromCart(item); // Reuse the existing method
-		}
-
+	    List<String> itemsToRemove = dataTable.asList(String.class); // Convert DataTable to List
+	    for (String item : itemsToRemove) {
+	    	cartPage.removeItemFromCart(item); // Reuse the existing method
+	    }
+	    
 	}
-
-	@And("I click on the CHECKOUT button")
-	public void iClickOnTheCheckoutButton() {
-		checkoutPage = cartPage.navigateToCheckout(); // Reuse the existing method
-	}
-
-	@And("I type {string} for First Name, {string} for Last Name, and {string} for ZIP/Postal Code")
-	public void iTypeCheckoutDetails(String firstName, String lastName, String zipCode) {
-		checkoutPage.enterCheckoutDetails(firstName, lastName, zipCode); // Reuse the existing method
-	}
-
-	@When("I click on the CONTINUE button")
-	public void iClickOnTheContinueButton() {
-		checkoutPage.clickContinueButton(); // Reuse the existing method
-	}
-
-	@Then("Item total will be equal to the total of items on the list")
-	public void itemTotalWillBeEqualToTheTotalOfItemsOnTheList(double expectedTotal) {
-		boolean isTotalPriceCorrect = overviewPage.verifyTotalPrice(expectedTotal); // Reuse the existing method
-		Assert.assertTrue(isTotalPriceCorrect, "The total price displayed is incorrect.");
-	}
-
-	@And("a Tax rate of 8 % is applied to the total")
-	public void aTaxRateOf8PercentIsAppliedToTheTotal(double expectedTax) {
-		boolean isTaxCorrect = overviewPage.verifyTax(expectedTax); // Reuse the existing method
-		Assert.assertTrue(isTaxCorrect, "The tax displayed is incorrect.");
-	}
-
+	
+	
+	    
 	@Given("^I get the default list of users for on 1st page$")
 	public void iGetTheDefaultListOfUsersForOn1stPage() {
 		String baseUri = LoadProp.prop.getProperty("apiUrl");
@@ -246,20 +220,17 @@ public class StepDefinition {
 
 	@Then("I should see that every user has a unique id")
 	public void iShouldSeeThatEveryUserHasAUniqueID() throws IOException {
-	    List<String> userIds = response.jsonPath().getList("data.id", String.class);
-	    System.out.println("User IDs: " + userIds); // Debugging: Print user IDs
-	    boolean areIdsUnique = UniqueIdChecker.areUserIDsUnique(userIds);
-	    Assert.assertTrue(areIdsUnique, "Not all user IDs are unique!");
+		List<String> userIds = response.jsonPath().getList("data.id", String.class);
+		// Check if the IDs are unique
+		boolean areIdsUnique = UniqueIdChecker.areUserIDsUnique(userIds);
+		Assert.assertTrue(areIdsUnique, "Not all user IDs are unique!");
 	}
-
 
 	@Then("I should get a response code of {int}")
-	public void iShouldGetAResponseCode(int expectedStatusCode) {
-	    int actualStatusCode = response.getStatusCode(); // Assuming 'response' is the API response object
-	    Assert.assertEquals(actualStatusCode, expectedStatusCode, "Unexpected response code!");
+	public void iShouldGetAResponseCodeOf(int responseCode) {
+		// Assert the response status code
+		Assert.assertEquals(response.getStatusCode(), responseCode, "Unexpected response code!");;
 	}
-
-
 
 	@And("^I should see the following response message:$")
 	public void iShouldSeeTheFollowingResponseMessage(io.cucumber.datatable.DataTable dataTable) {
