@@ -1,28 +1,26 @@
 package mission;
 
-import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.Properties;
 
-public class LoadProp extends BasePage {
+public class LoadProp {
+    public static Properties prop;
 
-    static Properties prop;
-    static FileInputStream input;
-    public static String testData = "/src/test/java/TestData/TestData.properties";
-
-    private static File currentDirectory = new File(new File("").getAbsolutePath());
-
-
-    public static String getProperty(String key) {
-        prop = new Properties();
-
+    static {
         try {
-            input = new FileInputStream(currentDirectory + testData);
-            prop.load(input);
-            input.close();
+            prop = new Properties();
+            FileInputStream fis = new FileInputStream("src\\test\\java\\TestData\\TestData.properties");
+            prop.load(fis);
         } catch (IOException e) {
             e.printStackTrace();
+            throw new RuntimeException("Failed to load properties file.");
+        }
+    }
+
+    public static String getProperty(String key) {
+        if (prop == null) {
+            throw new IllegalStateException("Properties file not loaded.");
         }
         return prop.getProperty(key);
     }
