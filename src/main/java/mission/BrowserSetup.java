@@ -12,10 +12,15 @@ import java.text.MessageFormat;
 
 public class BrowserSetup extends BasePage {
 
-    /**
+    public BrowserSetup(WebDriver driver) {
+		super(driver);
+		// TODO Auto-generated constructor stub
+	}
+
+	/**
      * Function for multi-browser setup
      */
-	   public WebDriver selectBrowser(String browserName) {
+	   public static WebDriver selectBrowser(String browserName) {
 	       switch (browserName.toLowerCase()) {
 	           case "chrome":
 	               WebDriverManager.chromedriver().setup();
