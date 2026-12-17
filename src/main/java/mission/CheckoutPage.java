@@ -8,7 +8,7 @@ import org.openqa.selenium.support.PageFactory;
 public class CheckoutPage extends BasePage {
 
 	public CheckoutPage(WebDriver driver) {
-		super();
+		super(driver);
 		PageFactory.initElements(driver, this);
 	}
 
@@ -19,11 +19,21 @@ public class CheckoutPage extends BasePage {
 	private By continueButton = By.xpath("//div[@class='checkout_buttons']/input");
 
 	// Method to enter details
-	public void enterCheckoutDetails(String firstName, String lastName, String postalCode) {
-		driver.findElement(firstNameField).sendKeys(firstName);
-		driver.findElement(lastNameField).sendKeys(lastName);
-		driver.findElement(postalCodeField).sendKeys(postalCode);
+	public void enterCheckoutDetails(String firstName, String lastName, String zipCode) {
+
+	    if (firstName != null) {
+	        driver.findElement(firstNameField).sendKeys(firstName);
+	    }
+
+	    if (lastName != null) {
+	        driver.findElement(lastNameField).sendKeys(lastName);
+	    }
+
+	    if (zipCode != null) {
+	        driver.findElement(postalCodeField).sendKeys(zipCode);
+	    }
 	}
+	
 
 	// Method to navigate to the OverviewPage
 	public OverviewPage clickContinueButton() {
