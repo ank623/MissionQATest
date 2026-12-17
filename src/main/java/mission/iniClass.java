@@ -5,6 +5,6 @@ public class iniClass {
 
 
     public iniClass() {
-        samplePage = new SamplePage();
+        samplePage = new SamplePage(null);
     }
 }
