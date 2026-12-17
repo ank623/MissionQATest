@@ -8,7 +8,7 @@ import io.cucumber.testng.TestNGCucumberRunner;
 @CucumberOptions(
     features = "src/test/resources/features",
     glue = "mission",
-    tags = "",
+    tags = "not @ignore",
     plugin = {
         "pretty",
         "html:test-output/cucumber-reports/cucumber-pretty",
